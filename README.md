@@ -244,11 +244,15 @@ Add `--prompts bare` to query with plain class names instead. Images are ranked 
 single-label datasets, top-1/top-5 accuracy. BigEarthNet is loaded through `torchgeo`. METER-ML's 14 annotated types
 are merged into its 7 classes.
 
-mAP@100 reported in the paper (EuroSAT with the corrected band order, BigEarthNet on the reBEN v2 test split):
+Zero-shot retrieval, mAP@100:
 
-| EuroSAT | BigEarthNet | METER-ML | **Average** |
-|---|---|---|---|
-| 68.74 | 46.44 | 29.95 | **48.38** |
+| Model | EuroSAT | BigEarthNet | METER-ML | Average |
+|---|---|---|---|---|
+| RemoteCLIP | 34.34 | 26.62 | 20.08 | 27.01 |
+| Llama3-RGB-CLIP | 52.72 | 28.84 | 25.60 | 35.72 |
+| OpenCLIP L/14 | 56.92 | 28.57 | 28.99 | 38.16 |
+| Llama3-MS-CLIP | 63.03 | 35.62 | 29.72 | 42.79 |
+| **SPEXT** | **68.74** | **46.44** | **29.95** | **48.38** |
 
 ### VLM grounding (RSVQAxBEN)
 
