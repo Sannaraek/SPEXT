@@ -186,23 +186,6 @@ continues from `latest.pth`, and `--stop_epoch` splits a run across jobs. Stage 
 `spext_vitb8_s2.safetensors` and `spext_vitb8_s2_pretrain.safetensors`. `scripts/export_weights.py` does the same for
 any Stage II `latest.pth`.
 
-### 3. Ablations
-
-The paper's ablations are flags of `pretrain/stage2_multimodal.py`:
-
-| Experiment | Flags |
-|---|---|
-| Architecture: no RBF mixing / no wavelength modulation | `--no_rbf` / `--no_spectral_modulation` |
-| RBF bandwidth | `--rbf_sigma 40` (or `80`, `120`) |
-| Objectives: MAE / MAE+MTP / MAE+ITC | `--alpha_mae 1 --beta_mtp 0 --gamma_itc 0` / `--alpha_mae 0.5 --beta_mtp 0.5 --gamma_itc 0` / `--alpha_mae 0.5 --beta_mtp 0 --gamma_itc 0.5` |
-| ITC on the dense stream (coupled) instead of the alignment token | `--itc_on pooled_patches` |
-| Loss weighting (alpha/beta/gamma) and masking ratio | `--alpha_mae --beta_mtp --gamma_itc`, `--mask_ratio` |
-| Caption noise | `--caption_noise swap --noise_ratio 0.5` (or `dropout`) |
-| Text supervision / MTP spatial access / RGB-only input / no Stage I | `--text_mode caption_only`, `--mtp_global`, `--rgb_only`, omit `--stage1_weights` |
-
-In the paper, all ablation and sensitivity runs continue pre-training from the Stage I weights for 20 epochs
-(`--epochs 20 --warmup_epochs 2`).
-
 ## Evaluation
 
 ### PANGAEA benchmark
