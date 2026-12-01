@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spext"
+version = "1.0.0"
+description = "SPEXT: a decoupled multi-spectral foundation model for Earth Observation and vision-language grounding"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "torchvision>=0.19",
+    "numpy",
+    "safetensors",
+]
+
+[project.optional-dependencies]
+train = ["lmdb", "msgpack", "blosc", "matplotlib"]
+data = ["lmdb", "msgpack", "blosc", "zarr<3", "pandas", "rasterio", "tqdm", "sentence-transformers>=3"]
+eval = ["sentence-transformers>=3", "scikit-learn", "tifffile", "tqdm", "torchgeo", "lmdb", "msgpack", "blosc"]
+hub = ["huggingface_hub"]
+vlm = ["transformers>=4.57", "accelerate", "peft", "open_clip_torch", "pandas", "pyarrow", "rasterio", "pillow"]
+all = ["spext[train,data,eval,hub,vlm]"]
+
+[tool.setuptools]
+packages = ["spext"]

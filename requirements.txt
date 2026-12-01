@@ -1,0 +1,19 @@
+# Core (model + weights)
+torch>=2.4
+torchvision>=0.19
+numpy
+safetensors
+# Pre-training and data preparation
+lmdb
+msgpack
+blosc
+matplotlib
+zarr<3
+pandas
+rasterio
+tqdm
+sentence-transformers>=3
+# Evaluation
+scikit-learn
+tifffile
+torchgeo

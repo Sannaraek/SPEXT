@@ -1,0 +1,190 @@
+diff --git a/configs/dataset/spacenet7.yaml b/configs/dataset/spacenet7.yaml
+index 7775aa7..6a8785f 100644
+--- a/configs/dataset/spacenet7.yaml
++++ b/configs/dataset/spacenet7.yaml
+@@ -15,7 +15,7 @@ multi_modal: False
+ 
+ # classes
+ ignore_index: -1
+-num_classes: 1
++num_classes: 2
+ classes:
+   - Background
+   - Building
+diff --git a/configs/dataset/spacenet7cd.yaml b/configs/dataset/spacenet7cd.yaml
+index 7d0dee5..80be1cd 100644
+--- a/configs/dataset/spacenet7cd.yaml
++++ b/configs/dataset/spacenet7cd.yaml
+@@ -18,7 +18,7 @@ minimum_temporal_gap: 5
+ 
+ # classes
+ ignore_index: -1
+-num_classes: 1
++num_classes: 2
+ classes:
+   - No Change
+   - Change
+diff --git a/pangaea/datasets/spacenet7.py b/pangaea/datasets/spacenet7.py
+index 557ddd7..98947d6 100644
+--- a/pangaea/datasets/spacenet7.py
++++ b/pangaea/datasets/spacenet7.py
+@@ -402,17 +402,15 @@ class SN7MAPPING(AbstractSN7):
+         target = target[i:i + self.img_size, j:j + self.img_size]
+ 
+         image = torch.from_numpy(image)
++        # Add temporal dimension (C, H, W) -> (C, T, H, W) with T=1
++        image = image.unsqueeze(1)
+         target = torch.from_numpy(target)
+-        # weight = torch.empty(target.shape)
+-        # for i, freq in enumerate(self.distribution):
+-        #     weight[target == i] = 1 - freq
+ 
+         output = {
+             'image': {
+                 'optical': image,
+             },
+             'target': target,
+-            # 'weight': weight,
+             'metadata': {}
+         }
+ 
+diff --git a/pangaea/engine/evaluator.py b/pangaea/engine/evaluator.py
+index 345e7b3..f995f1d 100644
+--- a/pangaea/engine/evaluator.py
++++ b/pangaea/engine/evaluator.py
+@@ -126,7 +126,7 @@ class Evaluator:
+         for i in range(h):
+             for j in range(w):
+                 merged_pred[:, :, h_grid[i]:h_grid[i] + input_size,
+-                w_grid[j]:w_grid[j] + input_size] += pred[:, h * i + j]
++                w_grid[j]:w_grid[j] + input_size] += pred[:, w * i + j]
+                 pred_count[:, h_grid[i]:h_grid[i] + input_size,
+                 w_grid[j]:w_grid[j] + input_size] += 1
+ 
+@@ -412,7 +412,8 @@ class SegEvaluator(Evaluator):
+         super().__init__(val_loader, exp_dir, device, inference_mode, sliding_inference_batch, use_wandb)
+ 
+     @torch.no_grad()
+-    def evaluate(self, model, model_name='model', model_ckpt_path=None):
++    def evaluate(self, model, model_name='model', model_ckpt_path=None,
++                 save_predictions_dir=None):
+         t = time.time()
+ 
+         if model_ckpt_path is not None:
+@@ -431,6 +432,13 @@ class SegEvaluator(Evaluator):
+             (self.num_classes, self.num_classes), device=self.device
+         )
+ 
++        # Set up per-sample prediction dump if requested
++        if save_predictions_dir is not None:
++            save_dir = Path(save_predictions_dir)
++            save_dir.mkdir(parents=True, exist_ok=True)
++            sample_idx = 0
++            self.logger.info(f"Saving per-sample predictions and GT masks to {save_dir}")
++
+         for batch_idx, data in enumerate(tqdm(self.val_loader, desc=tag)):
+ 
+             image, target = data["image"], data["target"]
+@@ -449,6 +457,16 @@ class SegEvaluator(Evaluator):
+                 pred = (torch.sigmoid(logits) > 0.5).type(torch.int64).squeeze(dim=1)
+             else:
+                 pred = torch.argmax(logits, dim=1)
++
++            # Dump per-sample masks before applying valid_mask flattening
++            if save_predictions_dir is not None:
++                pred_cpu = pred.detach().cpu().numpy().astype(np.int32)
++                target_cpu = target.detach().cpu().numpy().astype(np.int32)
++                for i in range(pred_cpu.shape[0]):
++                    np.save(save_dir / f"pred_{sample_idx:05d}.npy", pred_cpu[i])
++                    np.save(save_dir / f"gt_{sample_idx:05d}.npy", target_cpu[i])
++                    sample_idx += 1
++
+             valid_mask = target != self.ignore_index
+             pred, target = pred[valid_mask], target[valid_mask]
+             count = torch.bincount(
+@@ -631,7 +649,9 @@ class RegEvaluator(Evaluator):
+             else:
+                 raise NotImplementedError((f"Inference mode {self.inference_mode} is not implemented."))
+ 
+-            mse += F.mse_loss(logits, target)
++            mask = target != self.ignore_index
++            if mask.sum() > 0:
++                mse += F.mse_loss(logits[mask], target[mask])
+ 
+         torch.distributed.all_reduce(mse, op=torch.distributed.ReduceOp.SUM)
+         mse = mse / len(self.val_loader)
+diff --git a/pangaea/run.py b/pangaea/run.py
+index e3409ca..f31505d 100644
+--- a/pangaea/run.py
++++ b/pangaea/run.py
+@@ -104,9 +104,17 @@ def main(cfg: DictConfig) -> None:
+         exp_dir = pathlib.Path(cfg.ckpt_dir)
+         exp_name = exp_dir.name
+         logger_path = exp_dir / "test.log"
+-        # load training config
++        # load training config, preserving CLI overrides we want to keep
++        cli_overrides = {
++            "save_predictions_dir": cfg.get("save_predictions_dir", None),
++            "test_batch_size": cfg.get("test_batch_size", None),
++            "test_num_workers": cfg.get("test_num_workers", None),
++        }
+         cfg_path = exp_dir / "configs" / "config.yaml"
+         cfg = OmegaConf.load(cfg_path)
++        for k, v in cli_overrides.items():
++            if v is not None:
++                cfg[k] = v
+         if cfg.task.trainer.use_wandb and rank == 0:
+             import wandb
+ 
+@@ -275,9 +283,14 @@ def main(cfg: DictConfig) -> None:
+     raw_test_dataset: RawGeoFMDataset = instantiate(cfg.dataset, split="test")
+     test_dataset = GeoFMDataset(raw_test_dataset, test_preprocessor)
+ 
++    # When dumping per-sample predictions, force deterministic sample order
++    # (no shuffling) so saved indices are reproducible across encoders.
++    save_predictions_dir = cfg.get("save_predictions_dir", None)
++    test_sampler = DistributedSampler(test_dataset, shuffle=(save_predictions_dir is None))
++
+     test_loader = DataLoader(
+         test_dataset,
+-        sampler=DistributedSampler(test_dataset),
++        sampler=test_sampler,
+         batch_size=cfg.test_batch_size,
+         num_workers=cfg.test_num_workers,
+         pin_memory=True,
+@@ -293,11 +306,19 @@ def main(cfg: DictConfig) -> None:
+         model_ckpt_path = get_final_model_ckpt_path(exp_dir)
+     else:
+         model_ckpt_path = get_best_model_ckpt_path(exp_dir)
+-        
++
+     if model_ckpt_path is None and not cfg.task.trainer.model_name == "knn_probe":
+         raise ValueError(f"No model checkpoint found in {exp_dir}")
+-    
+-    test_evaluator.evaluate(decoder, "test_model", model_ckpt_path)
++
++    # Pass save_predictions_dir only if the evaluator's evaluate() accepts it
++    # (currently only SegEvaluator), so we don't break other evaluator types.
++    import inspect
++    eval_sig = inspect.signature(test_evaluator.evaluate).parameters
++    if save_predictions_dir is not None and "save_predictions_dir" in eval_sig:
++        test_evaluator.evaluate(decoder, "test_model", model_ckpt_path,
++                                save_predictions_dir=save_predictions_dir)
++    else:
++        test_evaluator.evaluate(decoder, "test_model", model_ckpt_path)
+ 
+     if cfg.use_wandb and rank == 0:
+         wandb.finish()
+diff --git a/pangaea/utils/logger.py b/pangaea/utils/logger.py
+index cd44801..a08eb95 100644
+--- a/pangaea/utils/logger.py
++++ b/pangaea/utils/logger.py
+@@ -27,7 +27,7 @@ class RunningAverageMeter(object):
+     def __init__(self, length=100):
+         self.queue = []
+         self.ptr = 0
+-        self.length = length
++        self.length = max(length, 1)
+ 
+         self.val = 0
+         self.avg = 0

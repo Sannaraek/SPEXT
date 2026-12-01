@@ -1,0 +1,50 @@
+{
+  "description": "BigEarthNet-S2 (v1) test split, 19-class multi-label nomenclature.",
+  "prefix": "Instruct: Given a professional remote sensing query, retrieve the most visually similar satellite imagery.\nQuery: ",
+  "templates": [
+    "What is the dominant land use? The dominant land use is {c}.",
+    "What are the most prominent features in this satellite view? The most prominent features are {c}."
+  ],
+  "narrative": {
+    "Urban fabric": "a built-up area showing a fine-grained urban texture of closely spaced homes and local street networks, creating a heterogeneous grey-toned surface that differs from the large blocks of industrial zones.",
+    "Industrial or commercial units": "a developed area featuring large-scale industrial buildings, warehouses with expansive flat roofs, and wide impervious surfaces for commercial activities and transportation.",
+    "Arable land": "a landscape of organized agricultural fields in a grid-like pattern, showing a mix of green and brown areas that indicate different stages of crop growth, tilled soil, or harvest.",
+    "Permanent crops": "an aerial photograph of specialized permanent agriculture, such as a vineyard, fruit orchard, or nut grove, defined by its rigid linear architecture and the absence of seasonal plowing patterns.",
+    "Pastures": "a landscape of enclosed green meadows divided by irregular hedgerows or wooden fences, appearing as soft-textured grassy carpets that lack the sharp geometric precision of cultivated crop fields.",
+    "Complex cultivation patterns": "a diverse, patchwork landscape of small, fragmented agricultural plots and garden areas with varying colors and textures, creating a busy and heterogeneous land use pattern.",
+    "Land principally occupied by agriculture, with significant areas of natural vegetation": "a mixed rural environment characterized by fuzzy transitions between crop fields and wild vegetation, appearing as a patchwork of high-biomass forest regrowth and lower-biomass agricultural land.",
+    "Agro-forestry areas": "a complex land-use pattern showing high-reflectance crop parcels integrated with the darker, lumpy texture of tree canopies, creating a park-like or orchard-adjacent appearance.",
+    "Broad-leaved forest": "a lush forested landscape with high spectral vibrancy, where the dense arrangement of broad leaves creates a bright and highly reflective signature in the infrared bands.",
+    "Coniferous forest": "a dense and continuous canopy of evergreen needle-leaf trees, appearing as a deep, dark-green expanse with significantly lower near-infrared reflectance than deciduous woodlands.",
+    "Mixed forest": "a satellite view of a forest with high spectral diversity, where patches of vibrant-green broad-leaved trees are interspersed with the deep-green and darker tones of coniferous species.",
+    "Natural grassland and sparsely vegetated areas": "an open, natural landscape with native grasses, scattered rocky outcrops, and minimal tree cover, appearing predominantly in earth tones with thin green vegetation.",
+    "Moors, heathland and sclerophyllous vegetation": "a landscape of Mediterranean-style maquis or northern moorland, featuring a dense cover of short, hardy shrubs that create a consistent but dull green or brown carpet over poor, rocky soils.",
+    "Transitional woodland, shrub": "a landscape dominated by dense brushwood and immature forest regrowth, showing high spatial heterogeneity and a lack of organized human-made patterns or tall, consistent tree canopies.",
+    "Beaches, dunes, sands": "a highly reflective, bright pale land feature composed of fine sand or silt, appearing as a luminous white or light-beige strip along coastal edges or as vast, barren inland expanses.",
+    "Inland wetlands": "a semi-aquatic land cover that is neither fully terrestrial nor open water, appearing as a dark, textured expanse of saturated organic matter and dense, swampy vegetation.",
+    "Coastal wetlands": "a low-lying coastal zone characterized by a mix of grey-brown mudflats and salt-resistant halophytic vegetation, appearing as a mottled, high-moisture expanse where the land meets the sea.",
+    "Inland waters": "a stationary or flowing water feature entirely embedded within the land, appearing as a sharp-edged, dark-toned reservoir, pond, or lake that contrasts strongly with the surrounding vegetation and soil.",
+    "Marine waters": "an expansive, deep-blue satellite view of open ocean water, appearing as a smooth and uniform dark surface with near-zero reflectance in the infrared bands and minimal surface features."
+  },
+  "bare_names": {
+    "Urban fabric": "Urban fabric",
+    "Industrial or commercial units": "Industrial or commercial units",
+    "Arable land": "Arable land",
+    "Permanent crops": "Permanent crops",
+    "Pastures": "Pastures",
+    "Complex cultivation patterns": "Complex cultivation patterns",
+    "Land principally occupied by agriculture, with significant areas of natural vegetation": "Land principally occupied by agriculture, with significant areas of natural vegetation",
+    "Agro-forestry areas": "Agro-forestry areas",
+    "Broad-leaved forest": "Broad-leaved forest",
+    "Coniferous forest": "Coniferous forest",
+    "Mixed forest": "Mixed forest",
+    "Natural grassland and sparsely vegetated areas": "Natural grassland and sparsely vegetated areas",
+    "Moors, heathland and sclerophyllous vegetation": "Moors, heathland and sclerophyllous vegetation",
+    "Transitional woodland, shrub": "Transitional woodland, shrub",
+    "Beaches, dunes, sands": "Beaches, dunes, sands",
+    "Inland wetlands": "Inland wetlands",
+    "Coastal wetlands": "Coastal wetlands",
+    "Inland waters": "Inland waters",
+    "Marine waters": "Marine waters"
+  }
+}

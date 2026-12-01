@@ -1,0 +1,32 @@
+_target_: pangaea.encoders.spext_encoder.SPEXT_S2_Encoder
+encoder_weights: ./pretrained_models/spext_vitb8_s2.safetensors
+download_url: ""  # optional: URL of spext_vitb8_s2.safetensors, fetched when the file is missing
+
+embed_dim: 768
+input_size: 128
+patch_size: 8
+depth: 12
+num_heads: 12
+mlp_ratio: 4
+rbf_sigma: 80.0
+
+input_bands:
+  optical:
+    - B2
+    - B3
+    - B4
+    - B5
+    - B6
+    - B7
+    - B8
+    - B8A
+    - B11
+    - B12
+
+output_layers:
+  - 3
+  - 5
+  - 7
+  - 11
+
+output_dim: 768

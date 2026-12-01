@@ -1,0 +1,42 @@
+{
+  "description": "METER-ML multi-spectral test split, 14 annotated types merged into 7 classes.",
+  "prefix": "Instruct: Given a professional remote sensing query, retrieve the most visually similar satellite imagery.\nQuery: ",
+  "templates": [
+    "What is the dominant land use? The dominant land use is {c}.",
+    "What are the most prominent features in this satellite view? The most prominent features are {c}."
+  ],
+  "narrative": {
+    "CAFOs": "an industrial agricultural area featuring multiple long, parallel rectangular barns and dark green manure lagoons.",
+    "Landfills": "a waste management site with visible terraced earth mounds and piles of brownish excavation material.",
+    "Mines": "a rugged mining site characterized by massive stepped excavations, jagged rocky surfaces, and a series of deep terraced layers.",
+    "Negative": "a satellite photograph of a natural landscape with a mix of brown earth, green forest cover, and irregular grassy patches.",
+    "ProcessingPlants": "an aerial view of a large factory with numerous rooftop ventilation units, external industrial pipes, and clustered rectangular grey buildings.",
+    "RefineriesAndTerminals": "a dense cluster of many white circular tank structures surrounded by asphalt roads and rectangular industrial buildings.",
+    "WWTreatment": "a municipal utility site with round settlement tanks and large open-air rectangular water basins."
+  },
+  "bare_names": {
+    "CAFOs": "concentrated animal feeding operations",
+    "Landfills": "landfills",
+    "Mines": "coal mines",
+    "Negative": "other features",
+    "ProcessingPlants": "natural gas processing plants",
+    "RefineriesAndTerminals": "oil refineries and petroleum terminals",
+    "WWTreatment": "wastewater treatment plants"
+  },
+  "label_merge": {
+    "CAFOs": "CAFOs",
+    "Landfills": "Landfills",
+    "Landfills-RefineriesAndTerminals": "Landfills",
+    "Landfills-WWTreatment": "Landfills",
+    "Mines": "Mines",
+    "Mines-Landfills": "Mines",
+    "Negative": "Negative",
+    "ProcessingPlants": "ProcessingPlants",
+    "RefineriesAndTerminals": "RefineriesAndTerminals",
+    "RefineriesAndTerminals-Landfills": "RefineriesAndTerminals",
+    "RefineriesAndTerminals-WWTreatment": "RefineriesAndTerminals",
+    "Roundabout ": "Negative",
+    "WWTreatment": "WWTreatment",
+    "WWTreatment-Landfills": "WWTreatment"
+  }
+}

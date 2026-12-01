@@ -1,0 +1,27 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.ipynb_checkpoints/
+
+# Weights and run outputs (weights are distributed as release assets, not in git)
+weights/*
+!weights/SHA256SUMS
+*.pth
+*.safetensors
+runs/
+results/
+logs/
+pangaea-bench/
+
+# Data
+*.lmdb
+*.lmdb-lock
+
+# Editors / OS
+.vscode/
+.idea/
+*.swp
+.DS_Store

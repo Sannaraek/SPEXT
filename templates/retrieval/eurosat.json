@@ -1,0 +1,32 @@
+{
+    "description": "EuroSAT-MS (10 classes). Class keys are the dataset folder names. Descriptors factually corrected; bare_names are proper class names (see git history).",
+    "prefix": "Instruct: Given a professional remote sensing query, retrieve the most visually similar satellite imagery.\nQuery: ",
+    "templates": [
+        "The image is a satellite view of a developed or natural area featuring {c}.",
+        "A satellite image showing a mix of land uses including {c}."
+    ],
+    "narrative": {
+        "AnnualCrop": "agricultural land with crop cultivation and visible farming patterns",
+        "Forest": "natural landscape with dense tree cover",
+        "HerbaceousVegetation": "natural land cover featuring wild grasses and sparse shrubs",
+        "Highway": "transport infrastructure featuring long linear roads and highways",
+        "Industrial": "industrial area with large buildings, warehouses, and developed facilities",
+        "Pasture": "open green grassland with livestock grazing",
+        "PermanentCrop": "perennial orchards, vineyards and plantation fields with regular tree rows",
+        "Residential": "developed suburban area with residential houses and neighborhood buildings",
+        "River": "natural waterway featuring a winding river or stream",
+        "SeaLake": "large expanse of blue ocean water or deep lake surfaces"
+    },
+    "bare_names": {
+        "AnnualCrop": "annual cropland",
+        "Forest": "forest",
+        "HerbaceousVegetation": "herbaceous vegetation",
+        "Highway": "highway",
+        "Industrial": "industrial area",
+        "Pasture": "pasture",
+        "PermanentCrop": "permanent cropland",
+        "Residential": "residential area",
+        "River": "river",
+        "SeaLake": "sea or lake"
+    }
+}
