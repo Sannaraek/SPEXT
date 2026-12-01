@@ -41,11 +41,11 @@ Developed with Python 3.11, PyTorch 2.12 and CUDA 12.6. The model itself only ne
 
 ## Pre-trained weights
 
-The weights are on the Hugging Face Hub at [`Sannaraek/SPEXT`](https://huggingface.co/Sannaraek/SPEXT).
+The weights are on the Hugging Face Hub at [`sannara/SPEXT`](https://huggingface.co/sannara/SPEXT).
 `load_spext("spext_vitb8_s2")` downloads and caches them. To keep local copies in `weights/` instead:
 
 ```bash
-huggingface-cli download Sannaraek/SPEXT --local-dir weights
+huggingface-cli download sannara/SPEXT --local-dir weights
 cd weights && sha256sum -c --ignore-missing SHA256SUMS
 ```
 
@@ -150,7 +150,7 @@ SPEXT is trained from scratch in two stages on about 1.7 M Sentinel-2 tiles (4 x
    and latitude.
 
    These CSVs are published with the weights as `ssl4eos12_anchor_metadata.tar.gz`
-   (40 MB compressed, 346 MB unpacked) on the [Hugging Face repository](https://huggingface.co/Sannaraek/SPEXT): 3,812 files under
+   (40 MB compressed, 346 MB unpacked) on the [Hugging Face repository](https://huggingface.co/sannara/SPEXT): 3,812 files under
    `train/` and 34 under `val/`.
 
    ```bash

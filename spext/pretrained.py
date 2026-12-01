@@ -38,7 +38,7 @@ def load_state_dict(path) -> dict:
     return {k.replace("module.", ""): v for k, v in state_dict.items()}
 
 
-HF_REPO = "Sannaraek/SPEXT"           # Hugging Face model repository that hosts the released weights
+HF_REPO = "sannara/SPEXT"                # Hugging Face model repository that hosts the released weights
 RELEASED = ("spext_vitb8_s2", "spext_vitb8_s2_pretrain")
 
 
