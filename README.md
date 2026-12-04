@@ -1,5 +1,7 @@
 # SPEXT: A Decoupled Multi-Spectral Foundation Model for Earth Observation and Vision-Language Grounding
 
+**Paper:** [NeurIPS 2026 (PDF)](https://openreview.net/pdf/ac94f147431c0e361ee357576e8cb17d9d0b69f3.pdf)
+
 SPEXT is a ViT-B/8 foundation model for 10-band Sentinel-2 imagery. One forward pass produces two outputs:
 
 * **Patch tokens** for dense prediction (segmentation, change detection) and as visual input to a VLM.
